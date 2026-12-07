@@ -208,7 +208,9 @@ function createWindow() {
 
     mainWindow = new BrowserWindow({
         width: windowInfo.width,
+        minWidth: Constants.MIN_WINDOW_WIDTH,
         height: windowInfo.height,
+        minHeight: Constants.MIN_WINDOW_HEIGHT,
         x: windowInfo.x,
         y: windowInfo.y,
         icon: path.join(__dirname, '../resources/calc.png'),
@@ -290,7 +292,9 @@ function checkForUpdates() {
 
         const checkForUpdatesWindow = new BrowserWindow({
             width: windowInfo.width,
+            minWidth: Constants.MIN_WINDOW_WIDTH,
             height: windowInfo.height,
+            minHeight: Constants.MIN_WINDOW_HEIGHT,
             parent: BrowserWindow.getFocusedWindow(),
             modal: true,
             x: windowInfo.x,
@@ -343,7 +347,9 @@ function about() {
 
         const aboutWindow = new BrowserWindow({
             width: windowInfo.width,
+            minWidth: Constants.MIN_WINDOW_WIDTH,
             height: windowInfo.height,
+            minHeight: Constants.MIN_WINDOW_HEIGHT,
             parent: mainWindow,
             modal: true,
             x: windowInfo.x,
@@ -412,7 +418,7 @@ function rejectLicenseTerms() {
 
     files.saveLicenseTerms({userAccepted: false});
 
-    app.exit(0);
+    app.quit();
 }
 
 function acceptLicenseTerms() {

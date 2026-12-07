@@ -16,7 +16,7 @@
 #  You should have received a copy of the GNU General Public License
 #  along with EBTCalc.  If not, see <http://www.gnu.org/licenses/>.
 
-echo "Building Linux Installs"
+echo "Building Installs"
 echo ""
 
 cd ../..
@@ -31,6 +31,8 @@ mkdir "$build_folder"
 
 ls -l "$build_folder"
 
+npm run build-windows
+
 npm run build-linux
 
 cd "$build_folder"
@@ -42,4 +44,4 @@ tar -czvf EBTCalc-linux-x64.tar.gz EBTCalc-linux-x64
 tar -czvf EBTCalc-linux-arm64.tar.gz EBTCalc-linux-arm64
 
 echo ""
-echo "Finished Building Linux Installs"
+echo "Finished Building Installs"
