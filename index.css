@@ -4,7 +4,9 @@
 
     height: 1.5em;
     width: 100%;
-    border-color: black;
+    color: light-dark(black, white);
+    background-color: light-dark(white, black);
+    border-color: light-dark(black, white);
     padding: 0 0.15em;
     font-family: Lucida Console, Courier, monospace;
     font-size: x-large;
@@ -22,14 +24,17 @@
     height: 13em;
 
     overflow-y: auto;
-
-    background-color: lightgrey;
 }
 
 #spacer {
-    background-color: lightgrey;
+    background-color: light-dark(lightgrey, black);
     height: 0.25em;
     margin: 0;
+}
+
+#main_div, #left_and_right_columns, #left_column, #stack-div, li>pre {
+    color: light-dark(black, white);
+    background-color: light-dark(var(--stack-background-light), var(--stack-background-dark));
 }
 
 li>pre {
@@ -53,7 +58,7 @@ td, th {
 
 .table-column-1 {
     margin: auto;
-    background-color: lightslategray;
+    background-color: light-dark(var(--panel-background-light), var(--panel-background-dark));
 }
 
 .predefined-button {
@@ -62,6 +67,11 @@ td, th {
 
     font-family: Lucida Console, Courier, monospace;
     font-size: large;
+}
+
+.function-table {
+    border-collapse: separate;
+    border-spacing: 0.1em 0.1em;
 }
 
 .button_spacer {
@@ -94,7 +104,7 @@ td, th {
 }
 
 .category-and-function-buttons-td {
-    background-color: lightslategray;
+    background-color: light-dark(var(--panel-background-light), var(--panel-background-dark));
 
     vertical-align: top;
     alignment: left;
@@ -104,7 +114,11 @@ td, th {
 
 .category-row {
     height: 2em;
-    background-color: white;
+    background-color: light-dark(var(--app-background-light), var(--app-background-dark));
+}
+
+#category-div {
+    padding: 0.5em;
 }
 
 .custom_buttons_table {
@@ -112,6 +126,11 @@ td, th {
 }
 
 .custom-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.8em;
     width: 15em;
     height: 1.5em;
     font-family: Lucida Console, Courier, monospace;
@@ -119,8 +138,8 @@ td, th {
 }
 
 #error {
-    background-color: white;
-    color: black;
+    color: light-dark(black, white);
+    background-color: light-dark(var(--app-background-light), var(--app-background-dark));
 
     display: table-cell;
 
@@ -167,7 +186,7 @@ td, th {
     width: 29.5em;
     height: calc(100vh - 4em);
 
-    background-color: lightslategray;
+    background-color: light-dark(var(--panel-background-light), var(--panel-background-dark));
 }
 
 #right_column {
@@ -175,13 +194,17 @@ td, th {
     height: calc(100vh - 4em);
 
     box-sizing: border-box;
-    border-color: white;
+    background-color: light-dark(var(--panel-background-light), var(--panel-background-dark));
+
     border-style: solid;
     border-width: 0 0 0 10px;
-
-    background-color: lightslategray;
+    border-color: light-dark(var(--app-background-light), var(--app-background-dark));
 }
 
 #mode_indicator {
     margin-left: 1em;
+}
+
+.error-message {
+    color: red;
 }

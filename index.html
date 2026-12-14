@@ -15,7 +15,7 @@
                 <input type="text" id="topLine" class="top-line" autofocus="autofocus"/>
             </div>
             <div id="spacer"></div>
-            <div>
+            <div id="stack-div">
                 <ul id="stack" class="stack">
                 </ul>
             </div>
@@ -68,13 +68,13 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <button id="array_to_stack" class="predefined-wide-button">[...] →</button>
+                                    <button id="array_to_stack" class="predefined-wide-button">[...] 🡆</button>
                                 </td>
                                 <td>
-                                    <button id="stack_to_array" class="predefined-wide-button">→ [...]</button>
+                                    <button id="stack_to_array" class="predefined-wide-button">🡆 [...]</button>
                                 </td>
                                 <td>
-                                    <button id="top_x_values_to_array" class="predefined-wide-button">x → [...]
+                                    <button id="top_x_values_to_array" class="predefined-wide-button">x 🡆 [...]
                                     </button>
                                 </td>
                                 <td>
@@ -176,7 +176,7 @@
                                                 <button id="decimal_point" class="predefined-button">.</button>
                                             </td>
                                             <td>
-                                                <button id="backspace" class="predefined-button">←</button>
+                                                <button id="backspace" class="predefined-button">🡄</button>
                                             </td>
                                             <td>
                                                 <div class="button_spacer"></div>
@@ -202,11 +202,13 @@
                 </tr>
             </table>
         </span>
-        <span id="right_column" class="box">
+        <div id="right_column" class="box">
             <div class="category-row">
-                <label id="category_label" for="category" title="Category:">Category:</label>
-                <select id="category" class="select-category"></select>
-                <span id="mode_indicator"></span>
+                <div id="category-div">
+                    <label id="category_label" for="category" title="Category:">Category:</label>
+                    <select id="category" class="select-category"></select>
+                    <span id="mode_indicator"></span>
+                </div>
             </div>
             <table class="custom_buttons_table">
                 <tr>
@@ -223,7 +225,7 @@
                     </td>
                 </tr>
             </table>
-        </span>
+        </div>
     </div>
 </div>
 
@@ -239,7 +241,7 @@
         <!-- margins don't apply to display: table -->
         <span id="table_spacer">&nbsp;&nbsp;&nbsp;&nbsp;</span>
 
-        <span id="error"></span>
+        <span class="error-message" id="error"></span>
     </div>
 </div>
 

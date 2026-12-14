@@ -23,6 +23,8 @@ const Chart = require('chart.js');
 const ipc = require('electron').ipcRenderer;
 
 const graph = document.querySelector('#graph');
+let chart = undefined;
+let options = undefined;
 
 ipc.on(StringLiterals.CHILD_WINDOW_CHANNEL, (event, whatToGraph) => {
     console.log(`graph.js ipc.on ${whatToGraph}`);
@@ -30,9 +32,19 @@ ipc.on(StringLiterals.CHILD_WINDOW_CHANNEL, (event, whatToGraph) => {
     renderGraph(JSON.parse(whatToGraph));
 });
 
+const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function handleThemeChange(event) {
+    updateColors();
+
+    chart.update();
+}
+
 wireUpUI();
 
 function wireUpUI() {
+    darkModeQuery.addEventListener('change', handleThemeChange);
+
     document.querySelector('#close').addEventListener(StringLiterals.CLICK, () => {
         window.close();
     });
@@ -44,10 +56,35 @@ function wireUpUI() {
     });
 }
 
+function updateColors() {
+    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    Chart.defaults.backgroundColor = isDarkMode ? 'black' : 'white';
+    Chart.defaults.borderColor = isDarkMode ? 'white' : 'black';
+    Chart.defaults.color = isDarkMode ? 'white' : 'black';
+
+    options.scales = {
+        x: {
+            ticks: {
+                color: Chart.defaults.color
+            }
+        },
+        y: {
+            ticks: {
+                color: Chart.defaults.color
+            }
+        }
+    }
+}
+
 function renderGraph(whatToGraph) {
     const ctx = graph.getContext('2d');
 
-    const chart = new Chart(ctx, {
+    options = whatToGraph.options;
+
+    updateColors();
+
+    chart = new Chart(ctx, {
         // The type of chart we want to create
         type: whatToGraph.type,
 
@@ -55,6 +92,6 @@ function renderGraph(whatToGraph) {
         data: whatToGraph.data,
 
         // Configuration options go here
-        options: whatToGraph.options
+        options: options
     });
 }

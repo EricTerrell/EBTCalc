@@ -2,3 +2,43 @@
     -webkit-user-select:none;
     font-family: sans-serif;
 }
+
+:root {
+    color-scheme: light dark;
+    --app-background-light: white;
+    --app-background-dark: #333333;
+
+    --panel-background-light: lightslategray;
+    --panel-background-dark: #202020;
+
+    --stack-background-light: lightgray;
+    --stack-background-dark: #202020;
+
+    --text-color-light: black;
+    --text-color-dark: white;
+
+    --th-background-light: lightgray;
+    --th-background-dark: #202020;
+}
+
+body {
+    color: light-dark(white, black);
+    background-color: light-dark(var(--app-background-light), var(--app-background-dark));
+}
+
+p, label, td, span, pre, li, h1, h2, h3 {
+    color: light-dark(black, white);
+}
+
+/*
+Do not vertically center buttons containing a <sup> element (like Y to the X). Otherwise the superscript will be moved
+down.
+*/
+button:not(:has(sup)) {
+    display: inline-flex;
+    align-items: center;     /* Centers vertically */
+}
+
+button {
+    justify-content: center; /* Centers horizontally */
+}

@@ -31,6 +31,8 @@ mkdir "$build_folder"
 
 ls -l "$build_folder"
 
+npm install
+
 npm run build-windows
 
 npm run build-linux

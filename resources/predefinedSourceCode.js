@@ -84,7 +84,7 @@ class Main {
         return Math.floor(remain >= 0 ? remain : remain + divisor);
     };
 
-    // button Main.findFraction "→Fraction" "(Main)"
+    // button Main.findFraction "🡆 Fraction" "(Main)"
     static findFraction(number, iterations) {
         const wholePart = Main.integerPart(number);
         const savedSign = wholePart === 0 ? Main.sign(number) : 1;
@@ -145,22 +145,22 @@ class BaseNumber {
 }
 
 class ComputerMath {
-    // button ComputerMath.string2Bin "String →Bin" "Computer Math"
+    // button ComputerMath.string2Bin "String 🡆 Bin" "Computer Math"
     static string2Bin(numberString) {
         return new BaseNumber(2, numberString);
     }
 
-    // button ComputerMath.string2Oct "String →Oct" "Computer Math"
+    // button ComputerMath.string2Oct "String 🡆 Oct" "Computer Math"
     static string2Oct(numberString) {
         return new BaseNumber(8, numberString);
     }
 
-    // button ComputerMath.string2Dec "String →Dec" "Computer Math"
+    // button ComputerMath.string2Dec "String 🡆 Dec" "Computer Math"
     static string2Dec(numberString) {
         return new BaseNumber(10, numberString);
     }
 
-    // button ComputerMath.string2Hex "String →Hex" "Computer Math"
+    // button ComputerMath.string2Hex "String 🡆 Hex" "Computer Math"
     static string2Hex(numberString) {
         return new BaseNumber(16, numberString);
     }
@@ -170,22 +170,22 @@ class ComputerMath {
     }
 
 
-    // button ComputerMath.toBin "→Bin" "Computer Math"
+    // button ComputerMath.toBin "🡆 Bin" "Computer Math"
     static toBin(x) {
         return ComputerMath.bn(x).convertBase(2);
     }
 
-    // button ComputerMath.toOct "→Oct" "Computer Math"
+    // button ComputerMath.toOct "🡆 Oct" "Computer Math"
     static toOct(x) {
         return ComputerMath.bn(x).convertBase(8);
     }
 
-    // button ComputerMath.toDec "→Dec" "Computer Math"
+    // button ComputerMath.toDec "🡆 Dec" "Computer Math"
     static toDec(x) {
         return ComputerMath.bn(x).convertBase(10);
     }
 
-    // button ComputerMath.toHex "→Hex" "Computer Math"
+    // button ComputerMath.toHex "🡆 Hex" "Computer Math"
     static toHex(x) {
         return ComputerMath.bn(x).convertBase(16);
     }
@@ -328,7 +328,7 @@ class ComputerMath {
         return bin.convertBase(originalBase);
     }
 
-    // button ComputerMath.toDecimal "→Double" "Computer Math"
+    // button ComputerMath.toDecimal "🡆 Decimal" "Computer Math"
     static toDecimal(n) {
         n = ComputerMath.bn(n);
 
@@ -337,12 +337,12 @@ class ComputerMath {
 }
 
 class Trig {
-    // button Trig.radians "Degrees→Radians" "Trig"
+    // button Trig.radians "Degrees 🡆 Radians" "Trig"
     static radians(degrees) {
         return degrees * Math.PI / 180;
     };
 
-    // button Trig.degrees "Radians→Degrees" "Trig"
+    // button Trig.degrees "Radians 🡆 Degrees" "Trig"
     static degrees(radians) {
         return radians * 180 / Math.PI;
     };
@@ -467,7 +467,7 @@ class Memory {
 }
 
 class Dates {
-    // button Dates.create "→Date" "Dates & Times"
+    // button Dates.create "🡆 Date" "Dates & Times"
     static create(year, month, day, hours = 0, minutes = 0, seconds = 0, milliSeconds = 0) {
         return new Date(year, month - 1, day, hours, minutes, seconds, milliSeconds);
     }
@@ -477,7 +477,7 @@ class Dates {
         return new Date();
     }
 
-    // button Dates.str2Date "String →Date" "Dates & Times"
+    // button Dates.str2Date "String 🡆 Date" "Dates & Times"
     static str2Date(dateString) {
         return new Date(dateString);
     }
@@ -602,7 +602,7 @@ class ___Stack {
 }
 
 class StackManipulation {
-    // button StackManipulation.rollUp "Roll ↑" "Stack"
+    // button StackManipulation.rollUp "Roll 🡅" "Stack"
     static rollUp(...stack) {
         if (stack.length) {
             for (let i = 1; i < stack.length; i++) {
@@ -613,7 +613,7 @@ class StackManipulation {
         }
     }
 
-    // button StackManipulation.rollDown "Roll ↓" "Stack"
+    // button StackManipulation.rollDown "Roll 🡇" "Stack"
     static rollDown(...stack) {
         if (stack.length) {
             ___Stack.push(stack[stack.length - 1]);
@@ -626,7 +626,7 @@ class StackManipulation {
 }
 
 class Angles {
-    // button Angles.toDMS "→DMS" "Angles"
+    // button Angles.toDMS "🡆 DMS" "Angles"
     static toDMS(decimalDegrees) {
         let sign = Math.sign(decimalDegrees);
 
@@ -647,7 +647,7 @@ class Angles {
         ___Stack.push(seconds);
     }
 
-    // button Angles.toDecimal "→Decimal" "Angles"
+    // button Angles.toDecimal "🡆 Decimal" "Angles"
     static toDecimal(integerDegrees, minutes, seconds) {
         let sign = Math.sign(integerDegrees);
 
