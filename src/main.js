@@ -22,7 +22,7 @@ const remote = require('@electron/remote/main');
 
 remote.initialize();
 
-const {dialog, app, BrowserWindow} = require('electron');
+const {dialog, app, BrowserWindow, nativeTheme} = require('electron');
 const StringLiterals = require('../lib/stringLiterals');
 const Constants = require('../lib/constants');
 const files = require('../lib/files');
@@ -32,6 +32,7 @@ const WindowInfo = require('../lib/windowInfo');
 const {Menu, shell, ipcMain} = require('electron');
 const MenuUtils = require('../lib/menuUtils');
 const OSUtils = require('../lib/osUtils');
+const Files = require('../lib/files');
 const pkg = require('../package');
 
 // Keep a global reference of the window object, if you don't, the window will
@@ -40,6 +41,11 @@ let mainWindow;
 
 let aboutEnabled = true;
 let checkForUpdatesEnabled = true;
+
+function getThemeBackground() {
+    // Must match --app-background-dark and --app-background-light in common.css
+    return nativeTheme.shouldUseDarkColors ? '#333333' : 'white';
+}
 
 wireUpUI();
 
@@ -197,6 +203,12 @@ function createMenus(window) {
 }
 
 function createWindow() {
+    let settings = Files.getDefaultSettings();
+
+    settings.backgroundColor = getThemeBackground();
+
+    Files.saveSettings(settings);
+
     if (MenuUtils.displayCustomMenus()) {
         Menu.setApplicationMenu(null);
     }
@@ -207,6 +219,7 @@ function createWindow() {
     const windowInfo = WindowInfo.loadWindowInfo(windowId);
 
     mainWindow = new BrowserWindow({
+        backgroundColor: getThemeBackground(),
         width: windowInfo.width,
         minWidth: Constants.MIN_WINDOW_WIDTH,
         height: windowInfo.height,
@@ -291,6 +304,7 @@ function checkForUpdates() {
         const windowInfo = WindowInfo.loadWindowInfo(windowId);
 
         const checkForUpdatesWindow = new BrowserWindow({
+            backgroundColor: getThemeBackground(),
             width: windowInfo.width,
             minWidth: Constants.MIN_WINDOW_WIDTH,
             height: windowInfo.height,
@@ -346,6 +360,7 @@ function about() {
         console.log(`creating window id: ${windowId}`);
 
         const aboutWindow = new BrowserWindow({
+            backgroundColor: getThemeBackground(),
             width: windowInfo.width,
             minWidth: Constants.MIN_WINDOW_WIDTH,
             height: windowInfo.height,
