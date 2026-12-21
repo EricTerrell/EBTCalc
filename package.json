@@ -1,6 +1,6 @@
 {
   "name": "EBTCalc",
-  "version": "1.0.32",
+  "version": "1.0.33",
   "description": "Programmable RPN Calculator",
   "main": "src/main.js",
   "scripts": {

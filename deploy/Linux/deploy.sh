@@ -19,10 +19,6 @@
 echo "Building Installs"
 echo ""
 
-cd ../..
-
-pwd
-
 sw_dev_folder="/home/eric/Documents/software development"
 build_folder="$sw_dev_folder/EBTCalc-build"
 
@@ -37,13 +33,19 @@ npm run build-windows
 
 npm run build-linux
 
-cd "$build_folder"
+pushd "$build_folder"
 
 chmod +x EBTCalc-linux-x64/EBTCalc
 chmod +x EBTCalc-linux-arm64/EBTCalc
 
 tar -czvf EBTCalc-linux-x64.tar.gz EBTCalc-linux-x64
 tar -czvf EBTCalc-linux-arm64.tar.gz EBTCalc-linux-arm64
+
+popd
+
+cd ../../create-debian-packages
+
+./create-all-debian-packages.sh "${build_folder}"
 
 echo ""
 echo "Finished Building Installs"

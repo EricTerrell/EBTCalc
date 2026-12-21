@@ -1,0 +1,7 @@
+Description: EBTCalc is a Reverse Polish Notation (RPN) calculator that can have custom buttons.
+ .
+ Custom buttons are programmed in JavaScript with a convenient editor.
+ .
+ EBTCalc runs on Windows (Intel/AMD 64-bit) and Linux (Intel/AMD 64-bit, ARM 64-bit).
+ .
+ EBTCalc is open source.
