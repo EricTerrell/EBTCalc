@@ -1,3 +1,4 @@
+#!/bin/bash
 #  EBTCalc
 #  (C) Copyright 2026, Eric Bergman-Terrell
 #

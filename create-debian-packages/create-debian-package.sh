@@ -1,4 +1,21 @@
 #!/bin/bash
+#  EBTCalc
+#  (C) Copyright 2026, Eric Bergman-Terrell
+#
+#  This file is part of EBTCalc.
+#
+#  EBTCalc is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  EBTCalc is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU General Public License for more details.
+#
+#  You should have received a copy of the GNU General Public License
+#  along with EBTCalc.  If not, see <http://www.gnu.org/licenses/>.
 
 # architecture values: "amd64", "arm64"
 arch="$1"
@@ -52,8 +69,8 @@ cp "../resources/calc.png" "${icons_folder}"
 install_file="$root_folder/${app}_${version}_${arch}/DEBIAN/install"
 echo "debian/${app}.desktop usr/share/applications" > "${install_file}"
 
-deb_file="${root_folder}/${app}_${version}_${arch}"
-echo "Deb File: ${deb_file}"
+deb_folder="${root_folder}/${app}_${version}_${arch}"
+echo "Deb Folder: ${deb_folder}"
 
 pushd "$root_folder/${app}_${version}_${arch}"
 
@@ -70,6 +87,6 @@ sudo chmod 755 ./usr/bin/ebtcalc/EBTCalc
 
 popd
 
-dpkg-deb --build --root-owner-group "${deb_file}"
+dpkg-deb --build --root-owner-group "${deb_folder}"
 
-mv "${deb_file}.deb" "${root_folder}/${app}-${arch}.deb"
+mv "${deb_folder}.deb" "${root_folder}/${app}-${arch}.deb"
